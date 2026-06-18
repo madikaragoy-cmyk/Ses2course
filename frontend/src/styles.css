@@ -2,111 +2,551 @@
   box-sizing: border-box;
 }
 
+/* Светлая тема (значения по умолчанию) */
+:root {
+  --bg-color: #f2f5f8;
+  --card-bg: #ffffff;
+  --text-main: #001a34;
+  --text-secondary: #667085;
+  --border-color: #e5e5e5;
+  --ozon-blue: #005bff;
+  --success-green: #039855;
+  --error-red: #d92d20;
+  --button-border: rgba(0,0,0,0.06);
+}
+
+/* Темная тема (меняем значения переменных) */
+body.dark {
+  --bg-color: #0a0e14;
+  --card-bg: #161c24;
+  --text-main: #f2f5f8;
+  --text-secondary: #919eab;
+  --border-color: #2d333b;
+  /* lighter border for buttons in dark mode */
+  --button-border: rgba(255,255,255,0.08);
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  color: #171717;
-  background: #ffffff;
-  font-family: Arial, Helvetica, sans-serif;
+  /* Use theme variables so body.dark overrides work */
+  color: var(--text-main);
+  background: var(--bg-color);
+  /* Используем системные шрифты, которые выглядят более современно */
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-button,
-input {
+button, input {
   font: inherit;
+  transition: all 0.2s ease;
 }
 
+/* Создать цель — Голубая */
+.btn-secondary {
+  background: var(--ozon-blue);
+  color: #ffffff;
+  border: 2px solid var(--ozon-blue);
+  border-radius: 9999px; /* pill */
+  padding: 12px 28px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-secondary:hover {
+  background: #004ecc;
+  transform: translateY(-1px);
+}
+
+/* Добавить трату — Зеленая */
+.btn-ghost {
+  background: var(--success-green);
+  color: #ffffff;
+  border: 2px solid var(--success-green);
+  border-radius: 9999px; /* pill */
+  padding: 12px 20px;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-ghost:hover {
+  background: #027a44;
+  transform: translateY(-1px);
+}
+
+
+
+/* Основные кнопки */
 button {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid #d4d4d4;
-  border-radius: 6px;
-  color: #171717;
-  background: #ffffff;
+  min-height: 44px; /* Чуть выше для удобства */
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px; /* Более мягкие скругления */
+  font-weight: 600;
   cursor: pointer;
 }
 
-button:hover {
-  background: #f5f5f5;
+/* Сетка дашборда */
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-button:disabled {
-  cursor: default;
-  opacity: 0.7;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Стили карточек */
+.card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.stat-card .label {
+  color: #667085;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-card .value {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Прогресс-бар для целей */
+.progress-container {
+  background: var(--bg-color);
+  height: 8px;
+  border-radius: 10px;
+  margin: 16px 0 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--ozon-blue);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Список транзакций */
+.transaction-list {
+  margin: 16px 0;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-item:last-child { border-bottom: none; }
+
+.minus { color: #d92d20; font-weight: 600; }
+.plus { color: #039855; font-weight: 600; }
+
+/* Overlay для модалки */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 26, 52, 0.6); /* Темный полупрозрачный фон */
+  backdrop-filter: blur(4px);
+  z-index: 999;
+}
+/* Синяя главная кнопка */
+.btn-primary {
+  background: var(--ozon-blue);
+  color: #ffffff;
+  border: 2px solid rgba(0,91,255,0.12);
+  border-radius: 12px;
+  padding: 12px 24px;
+}
+
+.btn-primary:hover {
+  background: #004ecc;
+}
+
+/* Danger / Save button (rounded red) */
+.btn-danger, .btn-save {
+  background: #d90034; /* bright red */
+  color: #ffffff;
+  border: 2px solid #d90034;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(217,0,52,0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-danger:hover, .btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(217,0,52,0.16);
+}
+
+/* Темная кнопка (как "Войти" на скрине) */
+.btn-dark {
+  /* use text/main and card bg to make it adapt to theme */
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid var(--button-border);
+  border-radius: 12px;
+  padding: 10px 20px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.12); /* subtle lift for visibility */
+}
+
+.btn-dark:hover {
+  filter: brightness(0.95);
+}
+
+.balance-value {
+  font-size: 36px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
 }
 
 input {
   width: 100%;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid #d4d4d4;
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg);
 }
 
+input:focus {
+  outline: none;
+  border-color: var(--ozon-blue);
+  box-shadow: 0 0 0 3px rgba(0, 91, 255, 0.1);
+}
+
+
+/* --- СТИЛИ ХЕДЕРА (ОБНОВЛЕННЫЕ ДЛЯ ЛОГО) --- */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-  padding: 0 24px;
-  border-bottom: 1px solid #e5e5e5;
-  background: #ffffff;
+  min-height: 90px; /* Немного выше для "воздуха" вокруг лого */
+  padding: 0 8%;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* Мягкая тень */
 }
 
-.brand {
-  color: inherit;
-  font-size: 18px;
-  font-weight: 700;
+/* When modal is open, prevent accidental navigation in header */
+body.modal-open .header a,
+body.modal-open .header button {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Ссылка-контейнер для лого */
+.brand-logo-link {
+  display: flex;
+  align-items: center;
   text-decoration: none;
+  height: 60px; /* Максимальная высота контейнера лого */
+}
+
+/* Само изображение логотипа */
+.brand-logo-image {
+  height: 100%; /* Занимает всю высоту контейнера */
+  width: auto;   /* Сохраняет пропорции */
+  display: block;
+}
+
+
+/* Текст рядом с логотипом */
+.brand-text {
+  margin-left: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
+
+/* Группа авторизации (ранее .auth) */
+.auth-group {
+  display: flex;
+  gap: 16px; 
+  align-items: center;
+}
+
+.welcome-text {
+  color: var(--text-main);
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+/* Главный блок (Hero) */
+/* Главный блок (Hero) - превращаем в карточку */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центрируем всё */
+  justify-content: center;
+  gap: 32px;
+  padding: 60px 8%;
+  max-width: 1000px; /* Ограничиваем ширину для аккуратности */
+  margin: 40px auto;
+  
+  /* Стили карточки */
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+/* Кнопка внутри карточки */
+.btn-main {
+  background: var(--ozon-blue);
+  color: white;
+  padding: 14px 36px;
+  font-size: 18px;
+  border-radius: 9999px;
+  width: fit-content;
+  font-weight: 700;
+}
+
+visual-box {
+  background: var(--ozon-blue, #dbeafe);
+  border-radius: 100px; /* Овальная форма */
+  width: 150px;
+  height: 300px;
+}
+
+visual-box.blue { background: var(--ozon-blue); }
+visual-box.light { background: var(--card-bg); border: 1px solid var(--border-color); }
+
+/* Модалка авторизации */
+.auth-panel {
+  position: fixed;
+  /* Сдвигаем верхний левый угол в центр экрана */
+  top: 40%;
+  left: 50%;
+  /* Сдвигаем само окно обратно на половину его ширины и высоты */
+  transform: translate(-50%, -50%);
+  
+  z-index: 1000; /* Чтобы было поверх всего */
+  
+  /* Твои существующие стили */
+  display: grid;
+  gap: 16px;
+  width: min(400px, 90vw);
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 .auth {
   display: flex;
+  /* Добавляем расстояние между кнопками */
+  gap: 12px; 
+  align-items: center;
+}
+
+/* Внутри модалки: действия (Отмена / Создать/Войти) */
+.auth-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end; /* Выравниваем вправо */
+  margin-top: 8px;
+}
+
+/* Theme toggle button (pill-shaped, matches other pill buttons) */
+.theme-toggle {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 9999px; /* pill */
+  padding: 10px 18px;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.username {
-  color: #525252;
-}
+.theme-toggle:hover { filter: brightness(0.98); transform: translateY(-1px); }
 
-.auth-panel {
-  position: absolute;
-  top: 76px;
-  right: 24px;
-  display: grid;
-  gap: 10px;
-  width: min(320px, calc(100vw - 32px));
-  padding: 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-}
-
-.auth-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+/* На всякий случай сбросим лишние отступы у самих кнопок */
+.auth button {
+  margin: 0;
 }
 
 .error {
-  margin: 0;
-  color: #b42318;
+  color: #d92d20;
   font-size: 14px;
+  background: #fef3f2;
+  padding: 10px;
+  border-radius: 6px;
 }
 
-.page {
-  min-height: calc(100vh - 64px);
+/* Boxed error message used in auth modal and forms */
+.error-message {
+  /* filled red pill-style error message (matches .btn-danger) */
+  display: block;
+  width: 100%;
+  background: var(--error-red);
+  color: #ffffff;
+  border: 2px solid var(--error-red);
+  padding: 12px 16px;
+  border-radius: 9999px; /* pill */
+  margin: 8px 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(217,0,52,0.12);
 }
 
-@media (max-width: 520px) {
-  .header {
-    padding: 0 16px;
-  }
+/* Ensure dark theme doesn't override the white box */
+body.dark .error-message {
+  /* keep filled red with white text in dark theme too */
+  background: var(--error-red);
+  color: #ffffff;
+}
 
-  .auth-panel {
-    right: 16px;
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 40px 24px;
   }
+  .hero-text p { margin-inline: auto; }
+  .hero-visual { display: none; } /* Скрываем декор на мобилках */
+}
+
+.password-wrapper {
+  position: relative; /* Чтобы позиционировать кнопку внутри */
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 45px; /* Оставляем место для иконки справа */
+}
+
+.password-wrapper button {
+  position: absolute;
+  right: 12px;
+  min-height: 32px; /* Перебиваем общие 44px для компактности */
+  background: transparent;
+  padding: 0;
+}
+
+.password-wrapper button {
+  color: #666;
+  transition: color 0.2s;
+}
+
+.password-wrapper button:hover {
+  color: #000;
+}
+
+/* Inline field tooltip (replaces native browser tooltip) */
+.field-tooltip {
+  position: relative;
+}
+
+.field-tooltip {
+  position: relative; /* ensure absolute child anchors to input */
+}
+
+.field-tooltip .tooltip-box {
+  position: absolute;
+  left: 100%; /* place to the right of the input */
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background: var(--error-red);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(217,0,52,0.18);
+  white-space: nowrap;
+  z-index: 1200;
+  animation: tooltip-fade 4s forwards; /* stay visible then fade */
+}
+
+.field-tooltip .tooltip-box::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent var(--error-red) transparent transparent;
+}
+
+@keyframes tooltip-fade {
+  0% { opacity: 1; transform: translateY(-50%) translateX(10px); }
+  80% { opacity: 1; transform: translateY(-50%) translateX(10px); }
+  100% { opacity: 0; transform: translateY(-50%) translateX(10px); }
+}
+
+/* Toast container at bottom */
+.toast-wrap {
+  position: fixed;
+  left: 0; right: 0; bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  pointer-events: none; /* clicks pass through except for toasts */
+  z-index: 2000;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 720px;
+  margin: 0 16px;
+  background: var(--error-red);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.4);
+  border: 1px solid rgba(0,0,0,0.06);
+  animation: toast-in 220ms ease;
+}
+
+.toast.fade {
+  transition: opacity 500ms ease, transform 500ms ease;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.toast.fading {
+  transition: opacity 700ms ease;
+  opacity: 0.08; /* become almost transparent instead of removed */
+}
+
+@keyframes toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
